@@ -12,7 +12,7 @@ import type {
   UpdateUserPayload,
   UserMutationResponse,
   UserResponse,
-} from "@/app/types/api";
+} from "@/app/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const usersQueryKey = ["users"] as const;

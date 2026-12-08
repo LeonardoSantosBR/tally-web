@@ -1,12 +1,12 @@
 import { cookies } from "next/headers";
-import type { AuthTokenResponse } from "@/app/types/api";
+import type { AuthTokenResponse } from "@/app/types";
 
-export async function setAuthorization(request: Request) {
+export async function setSessionAuthorization(request: Request) {
   const body = (await request.json()) as Partial<AuthTokenResponse>;
 
-  if (!body.access_token || !body.refresh_token) 
+  if (!body.access_token || !body.refresh_token)
     return Response.json({ message: "Tokens inválidos." }, { status: 400 });
-    
+
   const cookieStore = await cookies();
   const secure = process.env.NODE_ENV === "production";
 
@@ -25,12 +25,5 @@ export async function setAuthorization(request: Request) {
     secure,
   });
 
-  return Response.json({ ok: true });
-}
-
-export async function deleteAuthorization() {
-  const cookieStore = await cookies();
-  cookieStore.delete("access_token");
-  cookieStore.delete("refresh_token");
   return Response.json({ ok: true });
 }

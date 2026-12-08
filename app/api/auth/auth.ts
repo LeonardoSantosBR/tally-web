@@ -3,7 +3,7 @@ import type {
   AuthTokenResponse,
   RefreshTokenPayload,
   SignInPayload,
-} from "../../types/api";
+} from "@/app/types";
 
 export const signIn = async (
   payload: SignInPayload

@@ -5,7 +5,7 @@ import type {
   UpdateUserPayload,
   UserMutationResponse,
   UserResponse,
-} from "../../types/api";
+} from "@/app/types";
 
 export const getUsersById = async (id: Id): Promise<UserResponse> => {
   const { data } = await api.get<UserResponse>(`/users/${id}`);

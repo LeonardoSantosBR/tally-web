@@ -1,5 +1,5 @@
 import { api, authConfig } from "../api";
-import type { CreateSalePayload, SaleResponse } from "../../types/api";
+import type { CreateSalePayload, SaleResponse } from "@/app/types";
 
 export const createSale = async (
   payload: CreateSalePayload,

@@ -5,7 +5,7 @@ import type {
   UpdateUserProductPayload,
   UserProductResponse,
   UserProductsListResponse,
-} from "../../types/api";
+} from "@/app/types";
 
 export const createUserProduct = async (
   payload: CreateUserProductPayload,

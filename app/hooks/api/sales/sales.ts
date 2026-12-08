@@ -1,7 +1,7 @@
 "use client";
 
 import { createSale, getSales } from "@/app/api/sales";
-import type { CreateSalePayload, SaleResponse } from "@/app/types/api";
+import type { CreateSalePayload, SaleResponse } from "@/app/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const salesQueryKey = ["sales"] as const;

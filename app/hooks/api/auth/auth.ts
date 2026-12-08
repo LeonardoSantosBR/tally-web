@@ -5,7 +5,7 @@ import type {
   AuthTokenResponse,
   RefreshTokenPayload,
   SignInPayload,
-} from "@/app/types/api";
+} from "@/app/types";
 import { useMutation } from "@tanstack/react-query";
 
 export function useSignIn() {

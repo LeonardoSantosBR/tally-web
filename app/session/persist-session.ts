@@ -1,4 +1,4 @@
-import type { AuthTokenResponse } from "@/app/types/api";
+import type { AuthTokenResponse } from "@/app/types";
 
 export async function persistSession(tokens: AuthTokenResponse) {
   const response = await fetch("/api/auth/session", {
