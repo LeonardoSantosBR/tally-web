@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import type { AuthTokenResponse } from "@/app/types";
 
-export async function setSessionAuthorization(request: Request) {
+export async function setSession(request: Request) {
   const body = (await request.json()) as Partial<AuthTokenResponse>;
 
   if (!body.access_token || !body.refresh_token)
