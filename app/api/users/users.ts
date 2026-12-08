@@ -15,7 +15,14 @@ export const getUsersById = async (id: Id): Promise<UserResponse> => {
 export const createUser = async (
   payload: CreateUserPayload
 ): Promise<UserResponse> => {
-  const { data } = await api.post<UserResponse>("/users", payload);
+  const formData = new FormData();
+  formData.append("name", payload.name);
+  formData.append("email", payload.email);
+  formData.append("business_description", payload.business_description);
+  formData.append("password", payload.password);
+  if (payload.avatar) formData.append("avatar", payload.avatar);
+
+  const { data } = await api.post<UserResponse>("/users", formData);
   return data;
 };
 

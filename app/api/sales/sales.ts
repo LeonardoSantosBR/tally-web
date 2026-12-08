@@ -1,14 +1,22 @@
-import { api } from "../api";
+import { api, authConfig } from "../api";
 import type { CreateSalePayload, SaleResponse } from "../../types/api";
 
 export const createSale = async (
-  payload: CreateSalePayload
+  payload: CreateSalePayload,
+  accessToken?: string
 ): Promise<boolean> => {
-  const { data } = await api.post<boolean>("/sales", payload);
+  const { data } = await api.post<boolean>(
+    "/sales",
+    payload,
+    authConfig(accessToken)
+  );
   return data;
 };
 
-export const getSales = async (): Promise<SaleResponse[]> => {
-  const { data } = await api.get<SaleResponse[]>("/sales");
+export const getSales = async (accessToken?: string): Promise<SaleResponse[]> => {
+  const { data } = await api.get<SaleResponse[]>(
+    "/sales",
+    authConfig(accessToken)
+  );
   return data;
 };
