@@ -6,18 +6,19 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const salesQueryKey = ["sales"] as const;
 
-export function useGetSales() {
+export function useGetSales(accessToken?: string) {
   return useQuery<SaleResponse[]>({
-    queryKey: salesQueryKey,
-    queryFn: getSales,
+    queryKey: [...salesQueryKey, accessToken],
+    queryFn: () => getSales(accessToken),
+    enabled: Boolean(accessToken),
   });
 }
 
-export function useCreateSale() {
+export function useCreateSale(accessToken?: string) {
   const queryClient = useQueryClient();
 
   return useMutation<boolean, Error, CreateSalePayload>({
-    mutationFn: createSale,
+    mutationFn: (payload) => createSale(payload, accessToken),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: salesQueryKey });
     },

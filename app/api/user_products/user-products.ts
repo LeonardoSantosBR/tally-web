@@ -1,4 +1,4 @@
-import { api } from "../api";
+import { api, authConfig } from "../api";
 import type { Id } from "../types";
 import type {
   CreateUserProductPayload,
@@ -8,48 +8,60 @@ import type {
 } from "../../types/api";
 
 export const createUserProduct = async (
-  payload: CreateUserProductPayload
+  payload: CreateUserProductPayload,
+  accessToken?: string
 ): Promise<UserProductResponse> => {
   const { data } = await api.post<UserProductResponse>(
     "/user-products",
-    payload
+    payload,
+    authConfig(accessToken)
   );
   return data;
 };
 
 export const getUserProducts = async (
   page?: number,
-  limit?: number
+  limit?: number,
+  accessToken?: string
 ): Promise<UserProductsListResponse> => {
   const { data } = await api.get<UserProductsListResponse>("/user-products", {
     params: { page, limit },
+    ...authConfig(accessToken),
   });
   return data;
 };
 
 export const getUserProductById = async (
-  id: Id
+  id: Id,
+  accessToken?: string
 ): Promise<UserProductResponse> => {
-  const { data } = await api.get<UserProductResponse>(`/user-products/${id}`);
+  const { data } = await api.get<UserProductResponse>(
+    `/user-products/${id}`,
+    authConfig(accessToken)
+  );
   return data;
 };
 
 export const updateUserProduct = async (
   id: Id,
-  payload: UpdateUserProductPayload
+  payload: UpdateUserProductPayload,
+  accessToken?: string
 ): Promise<UserProductResponse> => {
   const { data } = await api.patch<UserProductResponse>(
     `/user-products/${id}`,
-    payload
+    payload,
+    authConfig(accessToken)
   );
   return data;
 };
 
 export const deleteUserProduct = async (
-  id: Id
+  id: Id,
+  accessToken?: string
 ): Promise<UserProductResponse> => {
   const { data } = await api.delete<UserProductResponse>(
-    `/user-products/${id}`
+    `/user-products/${id}`,
+    authConfig(accessToken)
   );
   return data;
 };
