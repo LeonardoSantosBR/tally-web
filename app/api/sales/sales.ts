@@ -13,7 +13,9 @@ export const createSale = async (
   return data;
 };
 
-export const getSales = async (accessToken?: string): Promise<SaleResponse[]> => {
+export const getSales = async (
+  accessToken?: string
+): Promise<SaleResponse[]> => {
   const { data } = await api.get<SaleResponse[]>(
     "/sales",
     authConfig(accessToken)

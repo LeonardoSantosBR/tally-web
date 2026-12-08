@@ -4,7 +4,7 @@ import { useState } from "react";
 import type {
   AddProductModalProps,
   EditProductModalProps,
-} from "@/app/types/home";
+} from "@/app/types/home-type";
 import { Dialog } from "@/app/modals/dialog";
 
 function ProductFields({

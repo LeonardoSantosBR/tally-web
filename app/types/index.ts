@@ -1,3 +1,3 @@
 export * from "./api";
-export * from "./home";
-export * from "./currency";
+export * from "./home-type";
+export * from "./currency-type";

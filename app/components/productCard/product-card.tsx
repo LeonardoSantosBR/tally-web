@@ -5,7 +5,7 @@ import {
   useDeleteUserProduct,
   useUpdateUserProduct,
 } from "@/app/hooks/api/user_products";
-import type { ProductCardProps } from "@/app/types/home";
+import type { ProductCardProps } from "@/app/types/home-type";
 import { EditProductModal } from "@/app/modals/product-modals";
 import { currency } from "@/app/types";
 

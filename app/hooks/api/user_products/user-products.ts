@@ -57,7 +57,11 @@ export function useUpdateUserProduct(id: Id, accessToken?: string) {
     UserProductResponse,
     Error,
     UpdateUserProductPayload,
-    { snapshots: Array<[readonly unknown[], UserProductsListResponse | undefined]> }
+    {
+      snapshots: Array<
+        [readonly unknown[], UserProductsListResponse | undefined]
+      >;
+    }
   >({
     mutationFn: (payload) => updateUserProduct(id, payload, accessToken),
     onMutate: async (payload) => {

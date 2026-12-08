@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
-import type { CreateUserProductPayload, UserProductResponse } from "@/app/types";
+import type {
+  CreateUserProductPayload,
+  UserProductResponse,
+} from "@/app/types";
 
 export type HomeClientProps = {
   accessToken: string;

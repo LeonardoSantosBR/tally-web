@@ -12,7 +12,7 @@ import type {
   CreateUserProductPayload,
   UserProductResponse,
 } from "@/app/types";
-import type { HomeClientProps } from "@/app/types/home";
+import type { HomeClientProps } from "@/app/types/home-type";
 import { AddProductModal, CloseDayModal } from "@/app/modals";
 import { ProductCard } from "../components";
 

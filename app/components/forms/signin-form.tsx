@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useSignIn } from "@/app/hooks/api/auth";
 import { getAuthErrorMessage } from "@/app/api/auth/errors";
-import { persistSession } from "@/app/session/persist-session";
+import { persistSession } from "@/app/api/auth/session/actions/persist-session";
 
 export function SignInForm() {
   const router = useRouter();
