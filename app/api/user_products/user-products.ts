@@ -8,15 +8,18 @@ import type {
 } from "../../types/api";
 
 export const createUserProduct = async (
-  payload: CreateUserProductPayload,
+  payload: CreateUserProductPayload
 ): Promise<UserProductResponse> => {
-  const { data } = await api.post<UserProductResponse>("/user-products", payload);
+  const { data } = await api.post<UserProductResponse>(
+    "/user-products",
+    payload
+  );
   return data;
 };
 
 export const getUserProducts = async (
   page?: number,
-  limit?: number,
+  limit?: number
 ): Promise<UserProductsListResponse> => {
   const { data } = await api.get<UserProductsListResponse>("/user-products", {
     params: { page, limit },
@@ -25,7 +28,7 @@ export const getUserProducts = async (
 };
 
 export const getUserProductById = async (
-  id: Id,
+  id: Id
 ): Promise<UserProductResponse> => {
   const { data } = await api.get<UserProductResponse>(`/user-products/${id}`);
   return data;
@@ -33,15 +36,20 @@ export const getUserProductById = async (
 
 export const updateUserProduct = async (
   id: Id,
-  payload: UpdateUserProductPayload,
+  payload: UpdateUserProductPayload
 ): Promise<UserProductResponse> => {
-  const { data } = await api.patch<UserProductResponse>(`/user-products/${id}`, payload);
+  const { data } = await api.patch<UserProductResponse>(
+    `/user-products/${id}`,
+    payload
+  );
   return data;
 };
 
 export const deleteUserProduct = async (
-  id: Id,
+  id: Id
 ): Promise<UserProductResponse> => {
-  const { data } = await api.delete<UserProductResponse>(`/user-products/${id}`);
+  const { data } = await api.delete<UserProductResponse>(
+    `/user-products/${id}`
+  );
   return data;
 };

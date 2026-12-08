@@ -1,7 +1,9 @@
 import { api } from "../api";
 import type { CreateSalePayload, SaleResponse } from "../../types/api";
 
-export const createSale = async (payload: CreateSalePayload): Promise<boolean> => {
+export const createSale = async (
+  payload: CreateSalePayload
+): Promise<boolean> => {
   const { data } = await api.post<boolean>("/sales", payload);
   return data;
 };

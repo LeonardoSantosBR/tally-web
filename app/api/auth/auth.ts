@@ -6,14 +6,14 @@ import type {
 } from "../../types/api";
 
 export const signIn = async (
-  payload: SignInPayload,
+  payload: SignInPayload
 ): Promise<AuthTokenResponse> => {
   const { data } = await api.post<AuthTokenResponse>("/auth/signin", payload);
   return data;
 };
 
 export const refreshAuthToken = async (
-  payload: RefreshTokenPayload,
+  payload: RefreshTokenPayload
 ): Promise<AuthTokenResponse> => {
   const { data } = await api.post<AuthTokenResponse>("/auth/refresh", payload);
   return data;
