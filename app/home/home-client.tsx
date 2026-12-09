@@ -15,6 +15,8 @@ import type {
 import type { HomeClientProps } from "@/app/types/home-type";
 import { AddProductModal, CloseDayModal } from "@/app/modals";
 import { ProductCard } from "../components";
+import { FaPlus } from "react-icons/fa";
+import { IoLogOut } from "react-icons/io5";
 
 const currency = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -86,15 +88,16 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
             title="Sair"
             type="button"
           >
-            ↪
+            <IoLogOut size={28} className="text-base" aria-hidden="true" color="red"/>
           </button>
         </header>
         <button
-          className="mb-4 rounded-2xl bg-emerald-700 py-4 text-base font-semibold text-white"
+          className="mb-4 inline-flex items-center justify-center gap-1 rounded-2xl bg-emerald-700 py-4 text-base font-semibold text-white"
           onClick={() => setAddVisible(true)}
           type="button"
         >
-          + Novo item
+          <FaPlus size={20} className="text-base" aria-hidden="true" />
+          <span>Novo item</span>
         </button>
         {addVisible && (
           <AddProductModal
