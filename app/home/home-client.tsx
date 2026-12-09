@@ -1,27 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCreateSale } from "@/app/hooks/api/sales";
 import {
   useCreateUserProduct,
   useGetUserProducts,
 } from "@/app/hooks/api/user_products";
-import type {
-  CreateSalePayload,
-  CreateUserProductPayload,
-  UserProductResponse,
+import {
+  currency,
+  type CreateSalePayload,
+  type CreateUserProductPayload,
+  type UserProductResponse,
 } from "@/app/types";
 import type { HomeClientProps } from "@/app/types/home-type";
 import { AddProductModal, CloseDayModal } from "@/app/modals";
 import { ProductCard } from "../components";
 import { FaPlus } from "react-icons/fa";
 import { IoLogOut } from "react-icons/io5";
-
-const currency = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-});
+import { watchTokenExpiration } from "@/app/api/auth/session/client";
 
 export default function HomeClient({ accessToken }: HomeClientProps) {
   const router = useRouter();
@@ -30,6 +27,9 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
   const productsQuery = useGetUserProducts(undefined, undefined, accessToken);
   const createProduct = useCreateUserProduct(accessToken);
   const createSale = useCreateSale(accessToken);
+
+  useEffect(() => watchTokenExpiration(accessToken), [accessToken]);
+
   const products: UserProductResponse[] = productsQuery.data?.data ?? [];
 
   const total = products.reduce(
@@ -88,7 +88,7 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
             title="Sair"
             type="button"
           >
-            <IoLogOut size={28} className="text-base" aria-hidden="true" color="red"/>
+            <IoLogOut size={28} className="text-base" aria-hidden="true" color="red" />
           </button>
         </header>
         <button
