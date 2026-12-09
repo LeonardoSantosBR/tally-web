@@ -8,6 +8,14 @@ import {
 import type { ProductCardProps } from "@/app/types/home-type";
 import { EditProductModal } from "@/app/modals/product-modals";
 import { currency } from "@/app/types";
+import { FaPlus } from "react-icons/fa";
+import { FiMinus } from "react-icons/fi";
+import { HiOutlineSquaresPlus } from "react-icons/hi2";
+import { HiPencil } from "react-icons/hi2";
+import { MdDelete } from "react-icons/md";
+import { FaMinusCircle } from "react-icons/fa";
+import { FaPlusCircle } from "react-icons/fa";
+
 
 export function ProductCard({ accessToken, product }: ProductCardProps) {
   const updateProduct = useUpdateUserProduct(product.id, accessToken);
@@ -42,7 +50,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
             onClick={() => setDeleteVisible(true)}
             type="button"
           >
-            ×
+            <MdDelete size={20} className="text-base" aria-hidden="true" color="red"/>
           </button>
           <button
             aria-label={`Editar ${product.name}`}
@@ -50,7 +58,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
             onClick={() => setEditVisible(true)}
             type="button"
           >
-            ✎
+            <HiPencil size={20} className="text-base" aria-hidden="true" color="purple"/>
           </button>
           <div className="min-w-0">
             <h2 className="truncate text-base font-semibold text-slate-800">
@@ -67,26 +75,35 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
           </p>
           <div className="mt-1 flex items-center justify-end gap-3">
             <button
+              aria-label={`Diminuir quantidade de ${product.name}`}
               disabled={isPending || product.quantity === 0}
               onClick={() => changeQuantity(-1)}
               type="button"
             >
-              −
+              <FaMinusCircle  size={19} className="text-base" aria-hidden="true" color="red"/>
             </button>
             <span>{product.quantity}</span>
             <button
+              aria-label={`Aumentar quantidade de ${product.name}`}
               disabled={isPending}
               onClick={() => changeQuantity(1)}
               type="button"
             >
-              +
+              <FaPlusCircle size={19} aria-hidden="true" color="blue"/>
             </button>
             <button
+              aria-label={`Adicionar várias unidades de ${product.name}`}
+              className="inline-flex items-center gap-1"
               disabled={isPending}
               onClick={() => setBulkVisible(true)}
               type="button"
             >
-              +vários
+              <HiOutlineSquaresPlus
+                size={25}
+                className="text-base"
+                aria-hidden="true" 
+                color="green"
+              />
             </button>
           </div>
         </div>
