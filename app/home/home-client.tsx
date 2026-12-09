@@ -88,7 +88,7 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
             title="Sair"
             type="button"
           >
-            <IoLogOut size={28} className="text-base" aria-hidden="true" color="red" />
+            <IoLogOut size={28} className="text-base" aria-hidden="true" color="#5c5b5a" />
           </button>
         </header>
         <button

@@ -8,6 +8,10 @@ import {
 import type { ProductCardProps } from "@/app/types/home-type";
 import { EditProductModal } from "@/app/modals/product-modals";
 import { currency } from "@/app/types";
+import {
+  productCardDeleteIcon,
+  productCardEditIcon,
+} from "@/app/constants/icons";
 import { FaPlus } from "react-icons/fa";
 import { FiMinus } from "react-icons/fi";
 import { HiOutlineSquaresPlus } from "react-icons/hi2";
@@ -15,7 +19,6 @@ import { HiPencil } from "react-icons/hi2";
 import { MdDelete } from "react-icons/md";
 import { FaMinusCircle } from "react-icons/fa";
 import { FaPlusCircle } from "react-icons/fa";
-
 
 export function ProductCard({ accessToken, product }: ProductCardProps) {
   const updateProduct = useUpdateUserProduct(product.id, accessToken);
@@ -50,7 +53,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
             onClick={() => setDeleteVisible(true)}
             type="button"
           >
-            <MdDelete size={20} className="text-base" aria-hidden="true" color="red"/>
+            <MdDelete size={productCardDeleteIcon} className="text-base" aria-hidden="true" color="red"/>
           </button>
           <button
             aria-label={`Editar ${product.name}`}
@@ -58,7 +61,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
             onClick={() => setEditVisible(true)}
             type="button"
           >
-            <HiPencil size={20} className="text-base" aria-hidden="true" color="purple"/>
+            <HiPencil size={productCardEditIcon} className="text-base" aria-hidden="true" color="purple"/>
           </button>
           <div className="min-w-0">
             <h2 className="truncate text-base font-semibold text-slate-800">
@@ -70,7 +73,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
           </div>
         </div>
         <div className="ml-4 text-right">
-          <p className="font-semibold text-slate-800">
+          <p className="font-semibold text-slate-800 underline decoration-sky-500">
             {currency.format(product.price * product.quantity)}
           </p>
           <div className="mt-1 flex items-center justify-end gap-3">
@@ -80,7 +83,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
               onClick={() => changeQuantity(-1)}
               type="button"
             >
-              <FaMinusCircle  size={19} className="text-base" aria-hidden="true" color="red"/>
+              <FaMinusCircle  size={19} className="text-base" aria-hidden="true" color="gray"/>
             </button>
             <span>{product.quantity}</span>
             <button
@@ -89,7 +92,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
               onClick={() => changeQuantity(1)}
               type="button"
             >
-              <FaPlusCircle size={19} aria-hidden="true" color="blue"/>
+              <FaPlusCircle size={19} aria-hidden="true" color="gray"/>
             </button>
             <button
               aria-label={`Adicionar várias unidades de ${product.name}`}

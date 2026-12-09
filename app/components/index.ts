@@ -1,2 +1,2 @@
 export * from "./forms";
-export * from "./productCard";
+export * from "./product_card";
