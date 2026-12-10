@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { CloseDayModalProps } from "@/app/types/home-type";
+import type { CloseDayModalProps } from "@/app/types/modal-type";
 import { Dialog } from "@/app/modals/dialog";
 
 const currency = new Intl.NumberFormat("pt-BR", {

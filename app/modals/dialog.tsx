@@ -1,6 +1,6 @@
 "use client";
 
-import type { DialogProps } from "@/app/types/home-type";
+import type { DialogProps } from "@/app/types/modal-type";
 
 export function Dialog({ children, onClose, title }: DialogProps) {
   return (

@@ -6,9 +6,13 @@ import {
   useUpdateUserProduct,
 } from "@/app/hooks/api/user_products";
 import type { ProductCardProps } from "@/app/types/home-type";
-import { EditProductModal } from "@/app/modals/product-modals";
+import { EditProductModal } from "@/app/modals/product_card_modals";
+import {
+  BulkAddProductModal,
+  DeleteProductModal,
+} from "@/app/modals/product_card_modals";
 import { currency } from "@/app/types";
-import { FiCopy, FiEdit2, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
 import { RiMenuAddLine } from "react-icons/ri";
 
 export function ProductCard({ accessToken, product }: ProductCardProps) {
@@ -34,9 +38,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
   return (
     <>
       <article
-        className={`product-card flex items-center justify-between bg-white p-3 sm:p-4 ${
-          product.quantity === 0 ? "opacity-65" : ""
-        }`}
+        className={`product-card flex items-center justify-between bg-white p-3 sm:p-4 ${product.quantity === 0 ? "opacity-65" : ""}`}
       >
         <div className="flex min-w-0 flex-1 items-center gap-1">
           <button
@@ -98,7 +100,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
               title="Adicionar várias unidades"
               type="button"
             >
-              <RiMenuAddLine  size={20} aria-hidden="true" />
+              <RiMenuAddLine size={20} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -115,58 +117,26 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
         />
       )}
       {deleteVisible && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6">
-            <h2 className="mb-3 text-xl font-bold">Remover produto?</h2>
-            <p className="mb-6 text-sm text-slate-600">
-              {product.name} será removido da lista.
-            </p>
-            <div className="flex gap-3">
-              <button onClick={() => setDeleteVisible(false)} type="button">
-                Cancelar
-              </button>
-              <button
-                disabled={deleteProduct.isPending}
-                onClick={() =>
-                  deleteProduct.mutate(undefined, {
-                    onSuccess: () => setDeleteVisible(false),
-                  })
-                }
-                type="button"
-              >
-                {deleteProduct.isPending ? "Removendo..." : "Remover"}
-              </button>
-            </div>
-          </div>
-        </div>
+        <DeleteProductModal
+          isPending={deleteProduct.isPending}
+          onClose={() => setDeleteVisible(false)}
+          onDelete={() =>
+            deleteProduct.mutate(undefined, {
+              onSuccess: () => setDeleteVisible(false),
+            })
+          }
+          productName={product.name}
+        />
       )}
       {bulkVisible && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6">
-            <h2 className="mb-3 text-xl font-bold">Adicionar em massa</h2>
-            <p className="mb-3 text-sm text-slate-600">
-              Quantas unidades de {product.name}?
-            </p>
-            <input
-              autoFocus
-              onChange={(event) => setBulkQuantity(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") addMany();
-              }}
-              placeholder="Ex: 20"
-              type="text"
-              value={bulkQuantity}
-            />
-            <div className="flex gap-3">
-              <button onClick={() => setBulkVisible(false)} type="button">
-                Cancelar
-              </button>
-              <button disabled={isPending} onClick={addMany} type="button">
-                Adicionar
-              </button>
-            </div>
-          </div>
-        </div>
+        <BulkAddProductModal
+          isPending={isPending}
+          onClose={() => setBulkVisible(false)}
+          onQuantityChange={setBulkQuantity}
+          onSubmit={addMany}
+          productName={product.name}
+          quantity={bulkQuantity}
+        />
       )}
     </>
   );
