@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Logoheight, logoWidth } from "./constants";
 import { tallyLogo } from "@/assets";
 import { SignInForm } from "@/app/components/forms";
+import { AuthBackground } from "@/app/components/auth/auth-background";
 
 export const instant = false;
 
@@ -12,8 +13,9 @@ export default async function SignInPage() {
   if (accessToken) redirect("/home");
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white px-6 py-12">
-      <section className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-xl shadow-emerald-100/60 lg:grid-cols-[1.05fr_0.95fr]">
+    <main className="auth-page flex min-h-screen items-center justify-center bg-white px-6 py-12">
+      <AuthBackground />
+      <section className="relative z-10 grid w-full max-w-5xl overflow-hidden rounded-3xl border border-emerald-100 bg-white/95 shadow-xl shadow-emerald-100/60 backdrop-blur-sm lg:grid-cols-[1.05fr_0.95fr]">
         <div className="hidden bg-emerald-950 p-12 text-white lg:flex lg:flex-col lg:justify-between">
           <div>
             <div className="flex items-center gap-3">

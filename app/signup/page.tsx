@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Logoheight, logoWidth } from "../constants";
 import { tallyLogo } from "@/assets";
 import { SignUpForm } from "@/app/components/forms";
+import { AuthBackground } from "@/app/components/auth/auth-background";
 
 export const instant = false;
 
@@ -12,8 +13,9 @@ export default async function SignUpPage() {
   if (accessToken) redirect("/home");
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-white px-6 py-12">
-      <section className="w-full max-w-md rounded-3xl border border-emerald-100 bg-white p-8 shadow-xl shadow-emerald-100/60 sm:p-12">
+    <main className="auth-page flex min-h-screen items-center justify-center bg-white px-6 py-12">
+      <AuthBackground />
+      <section className="relative z-10 w-full max-w-md rounded-3xl border border-emerald-100 bg-white/95 p-8 shadow-xl shadow-emerald-100/60 backdrop-blur-sm sm:p-12">
         <div className="flex items-center gap-3">
           <Image className="rounded-2xl" src={tallyLogo} alt="Logo Tally" width={logoWidth} height={Logoheight} />
           <span className="text-2xl font-bold tracking-tight text-slate-900">Tally</span>
