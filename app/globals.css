@@ -46,11 +46,11 @@ body {
   height: 100vh;
   transform: rotate(10deg);
   box-shadow:
-    -130px 0 80px 40px rgb(187, 240, 206),
-    -50px 0 50px 25px rgba(37, 235, 47, 0.55),
-    0 0 50px 25px rgba(1, 83, 1, 0.388),
-    50px 0 50px 25px rgba(78, 78, 78, 0.083),
-    130px 0 80px 40px white;
+    -430px 0 900px 600px rgb(133, 247, 175),
+    -50px 0 50px 25px rgba(175, 253, 179, 0.108),
+    120 0 50px 25px rgba(129, 228, 129, 0.388),
+    50px 0 50px 25px rgba(189, 171, 171, 0.083),
+    30px 0 80px 40px white;
   animation: auth-slide 45s linear infinite;
 }
 .auth-background span:nth-child(2n) {
