@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog } from "@/app/modals/dialog";
+import { ModalLayout } from "@/app/modals/modal-layout";
 import type { BulkAddProductModalProps } from "@/app/types/product_card_modals";
 
 export function BulkAddProductModal({
@@ -12,7 +12,7 @@ export function BulkAddProductModal({
   quantity,
 }: BulkAddProductModalProps) {
   return (
-    <Dialog title="Adicionar em massa" onClose={isPending ? () => {} : onClose}>
+    <ModalLayout title="Adicionar em massa" onClose={isPending ? () => {} : onClose}>
       <p className="mb-3 text-sm text-slate-600">
         Quantas unidades de {productName}?
       </p>
@@ -46,6 +46,6 @@ export function BulkAddProductModal({
           Adicionar
         </button>
       </div>
-    </Dialog>
+    </ModalLayout>
   );
 }

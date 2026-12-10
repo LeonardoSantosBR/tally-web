@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type DialogProps = {
+export type ModalLayoutProps = {
   children: ReactNode;
   onClose: () => void;
   title: string;

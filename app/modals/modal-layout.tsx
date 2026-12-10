@@ -1,8 +1,8 @@
 "use client";
 
-import type { DialogProps } from "@/app/types/modal-type";
+import type { ModalLayoutProps } from "@/app/types/modal-type";
 
-export function Dialog({ children, onClose, title }: DialogProps) {
+export function ModalLayout({ children, onClose, title }: ModalLayoutProps) {
   return (
     <div
       aria-modal="true"

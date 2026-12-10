@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog } from "@/app/modals/dialog";
+import { ModalLayout } from "@/app/modals/modal-layout";
 import type { DeleteProductModalProps } from "@/app/types/product_card_modals";
 
 export function DeleteProductModal({
@@ -10,7 +10,7 @@ export function DeleteProductModal({
   productName,
 }: DeleteProductModalProps) {
   return (
-    <Dialog title="Remover produto?" onClose={isPending ? () => {} : onClose}>
+    <ModalLayout title="Remover produto?" onClose={isPending ? () => {} : onClose}>
       <p className="mb-6 text-sm text-slate-600">
         {productName} será removido da lista.
       </p>
@@ -32,6 +32,6 @@ export function DeleteProductModal({
           {isPending ? "Removendo..." : "Remover"}
         </button>
       </div>
-    </Dialog>
+    </ModalLayout>
   );
 }

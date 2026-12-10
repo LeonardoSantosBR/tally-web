@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { EditProductModalProps } from "@/app/types/product_card_modals";
-import { Dialog } from "@/app/modals/dialog";
+import { ModalLayout } from "@/app/modals/modal-layout";
 import { ProductFields, parseProduct } from "@/app/components/forms/add-product-form";
 
 export function EditProductModal({
@@ -14,7 +14,7 @@ export function EditProductModal({
   const [quantity, setQuantity] = useState(String(product.quantity));
   const [price, setPrice] = useState(String(product.price).replace(".", ","));
   return (
-    <Dialog title="Editar produto" onClose={onClose}>
+    <ModalLayout title="Editar produto" onClose={onClose}>
       <ProductFields
         name={name}
         quantity={quantity}
@@ -42,6 +42,6 @@ export function EditProductModal({
           Salvar
         </button>
       </div>
-    </Dialog>
+    </ModalLayout>
   );
 }

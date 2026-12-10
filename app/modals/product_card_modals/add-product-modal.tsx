@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { AddProductModalProps } from "@/app/types/product_card_modals";
-import { Dialog } from "@/app/modals/dialog";
+import { ModalLayout } from "@/app/modals/modal-layout";
 import { ProductFields, parseProduct } from "@/app/components/forms/add-product-form";
 
 export function AddProductModal({
@@ -18,7 +18,7 @@ export function AddProductModal({
     if (payload) onSave(payload);
   };
   return (
-    <Dialog title="Novo item" onClose={onClose}>
+    <ModalLayout title="Novo item" onClose={onClose}>
       <ProductFields
         autoFocus
         name={name}
@@ -36,6 +36,6 @@ export function AddProductModal({
       >
         {isPending ? "Adicionando..." : "Adicionar"}
       </button>
-    </Dialog>
+    </ModalLayout>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { CloseDayModalProps } from "@/app/types/modal-type";
-import { Dialog } from "@/app/modals/dialog";
+import { ModalLayout } from "@/app/modals/modal-layout";
 
 const currency = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -19,7 +19,7 @@ export function CloseDayModal({
   const [coworkers, setCoworkers] = useState("");
   const canSubmit = coworkers.trim().length >= 2 && !isPending;
   return (
-    <Dialog title="Fechar o caixa?" onClose={isPending ? () => {} : onClose}>
+    <ModalLayout title="Fechar o caixa?" onClose={isPending ? () => {} : onClose}>
       <p className="text-base font-semibold text-emerald-600">
         Total do dia: {currency.format(total)}
       </p>
@@ -57,6 +57,6 @@ export function CloseDayModal({
           {isPending ? "Salvando..." : "Confirmar"}
         </button>
       </div>
-    </Dialog>
+    </ModalLayout>
   );
 }
