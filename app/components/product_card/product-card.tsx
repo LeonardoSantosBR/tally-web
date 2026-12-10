@@ -9,6 +9,7 @@ import type { ProductCardProps } from "@/app/types/home-type";
 import { EditProductModal } from "@/app/modals/product-modals";
 import { currency } from "@/app/types";
 import { FiCopy, FiEdit2, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
+import { RiMenuAddLine } from "react-icons/ri";
 
 export function ProductCard({ accessToken, product }: ProductCardProps) {
   const updateProduct = useUpdateUserProduct(product.id, accessToken);
@@ -97,7 +98,7 @@ export function ProductCard({ accessToken, product }: ProductCardProps) {
               title="Adicionar várias unidades"
               type="button"
             >
-              <FiCopy size={20} aria-hidden="true" />
+              <RiMenuAddLine  size={20} aria-hidden="true" />
             </button>
           </div>
         </div>
