@@ -183,7 +183,7 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
             </div>
           )}
         </section>
-        <div className="footer-action sticky bottom-0 z-10 -mx-4 mt-4 bg-slate-100 px-4 py-4 sm:-mx-6 sm:px-6">
+        <div className="footer-action rounded-md sticky bottom-0 z-10 -mx-4 mt-4 bg-slate-100 px-4 py-4 sm:-mx-6 sm:px-6">
           <button
             className="action-button w-full rounded-xl bg-gray-900 py-3.5 font-semibold text-white hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-40"
             disabled={products.length === 0}
