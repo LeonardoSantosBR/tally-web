@@ -17,11 +17,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const usersQueryKey = ["users"] as const;
 
-export function useGetUsersById(id: Id) {
+export function useGetUsersById(id: Id, accessToken?: string) {
   return useQuery<UserResponse>({
-    queryKey: [...usersQueryKey, id],
-    queryFn: () => getUsersById(id),
-    enabled: id !== "" && id !== undefined && id !== null,
+    queryKey: [...usersQueryKey, id, accessToken],
+    queryFn: () => getUsersById(id, accessToken),
+    enabled:
+      Boolean(accessToken) && id !== "" && id !== undefined && id !== null,
   });
 }
 

@@ -1,4 +1,4 @@
-import { api } from "../api";
+import { api, authConfig } from "../api";
 import type { Id } from "../types";
 import type {
   CreateUserPayload,
@@ -7,8 +7,14 @@ import type {
   UserResponse,
 } from "@/app/types";
 
-export const getUsersById = async (id: Id): Promise<UserResponse> => {
-  const { data } = await api.get<UserResponse>(`/users/${id}`);
+export const getUsersById = async (
+  id: Id,
+  accessToken?: string
+): Promise<UserResponse> => {
+  const { data } = await api.get<UserResponse>(
+    `/users/${id}`,
+    authConfig(accessToken)
+  );
   return data;
 };
 

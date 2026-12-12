@@ -18,23 +18,50 @@ import { AddProductModal, CloseDayModal } from "@/app/modals";
 import { ProductCard } from "../components";
 import { FiLogOut, FiPlus } from "react-icons/fi";
 import { watchTokenExpiration } from "@/app/api/auth/session/client";
+import { useGetUsersById } from "@/app/hooks/api/users";
+import Avatar from "@mui/material/Avatar";
+
+function getUserIdFromToken(accessToken: string) {
+  try {
+    const [, encodedPayload] = accessToken.split(".");
+    if (!encodedPayload) return "";
+
+    const normalizedPayload = encodedPayload
+      .replace(/-/g, "+")
+      .replace(/_/g, "/");
+    const padding = "=".repeat((4 - (normalizedPayload.length % 4)) % 4);
+    const payload = JSON.parse(atob(normalizedPayload + padding)) as {
+      sub?: unknown;
+    };
+
+    return typeof payload.sub === "string" || typeof payload.sub === "number"
+      ? String(payload.sub)
+      : "";
+  } catch {
+    return "";
+  }
+}
 
 export default function HomeClient({ accessToken }: HomeClientProps) {
   const router = useRouter();
   const [addVisible, setAddVisible] = useState(false);
   const [closeVisible, setCloseVisible] = useState(false);
   const productsQuery = useGetUserProducts(undefined, undefined, accessToken);
+  const userQuery = useGetUsersById(
+    getUserIdFromToken(accessToken),
+    accessToken,
+  );
   const createProduct = useCreateUserProduct(accessToken);
   const createSale = useCreateSale(accessToken);
   useEffect(() => watchTokenExpiration(accessToken), [accessToken]);
   const products: UserProductResponse[] = productsQuery.data?.data ?? [];
   const total = products.reduce(
     (sum, product) => sum + product.price * product.quantity,
-    0
+    0,
   );
   const totalItems = products.reduce(
     (sum, product) => sum + product.quantity,
-    0
+    0,
   );
   const dateLabel = new Intl.DateTimeFormat("pt-BR", {
     weekday: "long",
@@ -81,19 +108,31 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
               </span>
             </div>
           </div>
-          <button
-            aria-label="Sair da conta"
-            className="icon-button"
-            onClick={async () => {
-              await fetch("/api/auth/session", { method: "DELETE" });
-              router.replace("/");
-              router.refresh();
-            }}
-            title="Sair"
-            type="button"
-          >
-            <FiLogOut size={21} aria-hidden="true" />
-          </button>
+          <div className="flex items-center gap-3">
+            {userQuery.data ? (
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                <span>Olá {userQuery.data.name}</span>
+                <Avatar
+                  alt={userQuery.data.name}
+                  src={userQuery.data.avatar_path ?? undefined}
+                  sx={{ width: 32, height: 32 }}
+                />
+              </div>
+            ) : null}
+            <button
+              aria-label="Sair da conta"
+              className="icon-button"
+              onClick={async () => {
+                await fetch("/api/auth/session", { method: "DELETE" });
+                router.replace("/");
+                router.refresh();
+              }}
+              title="Sair"
+              type="button"
+            >
+              <FiLogOut size={21} aria-hidden="true" />
+            </button>
+          </div>
         </header>
         <button
           className="action-button mb-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-emerald-800"
