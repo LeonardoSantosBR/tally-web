@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCreateSale } from "@/app/hooks/api/sales";
 import {
@@ -63,35 +64,12 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
     (sum, product) => sum + product.quantity,
     0,
   );
-  const dateLabel = new Intl.DateTimeFormat("pt-BR", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  }).format(new Date());
-  const saveProduct = (payload: CreateUserProductPayload) =>
-    createProduct.mutate(payload, { onSuccess: () => setAddVisible(false) });
-  const closeDay = (coworkers: string) => {
-    const payload: CreateSalePayload = {
-      coworkers,
-      products: products.map(({ name, price, quantity }) => ({
-        name,
-        price,
-        quantity,
-      })),
-      total,
-      total_items: totalItems,
-    };
-    createSale.mutate(payload, { onSuccess: () => setCloseVisible(false) });
-  };
 
   return (
     <main className="page-shell min-h-screen text-slate-900">
       <div className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-4 sm:px-6">
         <header className="page-header sticky top-0 z-20 flex items-start justify-between px-1 py-4 sm:py-5">
           <div>
-            <p className="text-sm font-medium capitalize text-slate-600">
-              {dateLabel}
-            </p>
             <p className="mt-3 text-xs font-semibold uppercase tracking-[0.08em] text-slate-600">
               Total do dia
             </p>
@@ -108,16 +86,20 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 text-sm font-semibold text-slate-700">
+            <span>Olá,</span>
             {userQuery.data ? (
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-                <span>Olá {userQuery.data.name}</span>
+              <Link
+                className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700"
+                href={`/user/${getUserIdFromToken(accessToken)}`}
+              >
+                <span>{userQuery.data.name}</span>
                 <Avatar
                   alt={userQuery.data.name}
                   src={userQuery.data.avatar_path ?? undefined}
                   sx={{ width: 32, height: 32 }}
                 />
-              </div>
+              </Link>
             ) : null}
             <button
               aria-label="Sair da conta"

@@ -34,11 +34,20 @@ export const createUser = async (
 
 export const updateUser = async (
   id: Id,
-  payload: UpdateUserPayload
+  payload: UpdateUserPayload,
+  accessToken?: string
 ): Promise<UserMutationResponse> => {
+  const formData = new FormData();
+  if (payload.name !== undefined) formData.append("name", payload.name);
+  if (payload.business_description !== undefined) {
+    formData.append("business_description", payload.business_description);
+  }
+  if (payload.avatar) formData.append("avatar", payload.avatar);
+
   const { data } = await api.patch<UserMutationResponse>(
     `/users/${id}`,
-    payload
+    formData,
+    authConfig(accessToken)
   );
   return data;
 };

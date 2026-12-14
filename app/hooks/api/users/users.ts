@@ -37,11 +37,11 @@ export function useCreateUser() {
   });
 }
 
-export function useUpdateUser(id: Id) {
+export function useUpdateUser(id: Id, accessToken?: string) {
   const queryClient = useQueryClient();
 
   return useMutation<UserMutationResponse, Error, UpdateUserPayload>({
-    mutationFn: (payload) => updateUser(id, payload),
+    mutationFn: (payload) => updateUser(id, payload, accessToken),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: usersQueryKey });
       queryClient.invalidateQueries({ queryKey: [...usersQueryKey, id] });
