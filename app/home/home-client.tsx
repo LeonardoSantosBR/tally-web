@@ -21,6 +21,8 @@ import { FiLogOut, FiPlus } from "react-icons/fi";
 import { watchTokenExpiration } from "@/app/api/auth/session/client";
 import { useGetUsersById } from "@/app/hooks/api/users";
 import Avatar from "@mui/material/Avatar";
+import { updateUserProduct } from "@/app/api/user_products";
+import { useQueryClient } from "@tanstack/react-query";
 
 function getUserIdFromToken(accessToken: string) {
   try {
@@ -45,6 +47,7 @@ function getUserIdFromToken(accessToken: string) {
 
 export default function HomeClient({ accessToken }: HomeClientProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [addVisible, setAddVisible] = useState(false);
   const [closeVisible, setCloseVisible] = useState(false);
   const productsQuery = useGetUserProducts(undefined, undefined, accessToken);
@@ -64,6 +67,34 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
     (sum, product) => sum + product.quantity,
     0,
   );
+  const saveProduct = (payload: CreateUserProductPayload) =>
+    createProduct.mutate(payload, {
+      onSuccess: () => setAddVisible(false),
+    });
+  const closeDay = (coworkers: string) => {
+    const payload: CreateSalePayload = {
+      coworkers,
+      products: products.map(({ name, price, quantity }) => ({
+        name,
+        price,
+        quantity,
+      })),
+      total,
+      total_items: totalItems,
+    };
+
+    createSale.mutate(payload, {
+      onSuccess: async () => {
+        await Promise.all(
+          products.map((product) =>
+            updateUserProduct(product.id, { quantity: 0 }, accessToken),
+          ),
+        );
+        await queryClient.invalidateQueries({ queryKey: ["userProducts"] });
+        setCloseVisible(false);
+      },
+    });
+  };
 
   return (
     <main className="page-shell min-h-screen text-slate-900">
