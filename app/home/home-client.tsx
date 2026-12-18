@@ -18,6 +18,7 @@ import type { HomeClientProps } from "@/app/types/home-type";
 import { AddProductModal, CloseDayModal } from "@/app/modals";
 import { ProductCard } from "../components";
 import { FiLogOut, FiPlus } from "react-icons/fi";
+import { RiFileHistoryLine } from "react-icons/ri";
 import { watchTokenExpiration } from "@/app/api/auth/session/client";
 import { useGetUsersById } from "@/app/hooks/api/users";
 import Avatar from "@mui/material/Avatar";
@@ -132,6 +133,14 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
                 />
               </Link>
             ) : null}
+            <Link
+              aria-label="Histórico de vendas"
+              className="icon-button"
+              href="/history"
+              title="Histórico de vendas"
+            >
+              <RiFileHistoryLine size={22} aria-hidden="true" />
+            </Link>
             <button
               aria-label="Sair da conta"
               className="icon-button"
