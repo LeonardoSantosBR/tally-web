@@ -21,12 +21,14 @@ const userProductsQueryKey = ["userProducts"] as const;
 export function useGetUserProducts(
   page?: number,
   limit?: number,
-  accessToken?: string
+  accessToken?: string,
 ) {
   return useQuery<UserProductsListResponse>({
     queryKey: [...userProductsQueryKey, { page, limit, accessToken }],
     queryFn: () => getUserProducts(page, limit, accessToken),
     enabled: Boolean(accessToken),
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 }
 
@@ -79,10 +81,10 @@ export function useUpdateUserProduct(id: Id, accessToken?: string) {
           return {
             ...currentData,
             data: currentData.data.map((product) =>
-              product.id === id ? { ...product, ...payload } : product
+              product.id === id ? { ...product, ...payload } : product,
             ),
           };
-        }
+        },
       );
 
       return { snapshots };
@@ -101,14 +103,14 @@ export function useUpdateUserProduct(id: Id, accessToken?: string) {
           return {
             ...currentData,
             data: currentData.data.map((product) =>
-              product.id === updatedProduct.id ? updatedProduct : product
+              product.id === updatedProduct.id ? updatedProduct : product,
             ),
           };
-        }
+        },
       );
       queryClient.setQueryData(
         [...userProductsQueryKey, id, accessToken],
-        updatedProduct
+        updatedProduct,
       );
     },
     onSettled: () => {
