@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FiArrowLeft, FiCalendar } from "react-icons/fi";
+import { FiArrowLeft, FiCalendar, FiChevronDown } from "react-icons/fi";
 import { useGetSales } from "@/app/hooks/api/sales";
 import type { SaleResponse } from "@/app/types";
 import { currency } from "@/app/types";
@@ -129,33 +129,47 @@ export default function HistoryClient({
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="text-sm font-semibold text-slate-700">
               Ano
-              <select
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-900"
-                onChange={(event) => updateFilters(event.target.value, month)}
-                value={year}
-              >
-                <option value="">Todos os anos</option>
-                {years.map((availableYear) => (
-                  <option key={availableYear} value={availableYear}>
-                    {availableYear}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1.5">
+                <select
+                  className="w-full appearance-none rounded-lg border border-slate-300 bg-white px-3 py-2.5 pr-10 font-normal text-slate-900"
+                  onChange={(event) => updateFilters(event.target.value, month)}
+                  value={year}
+                >
+                  <option value="">Todos os anos</option>
+                  {years.map((availableYear) => (
+                    <option key={availableYear} value={availableYear}>
+                      {availableYear}
+                    </option>
+                  ))}
+                </select>
+                <FiChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-800"
+                  size={18}
+                />
+              </div>
             </label>
             <label className="text-sm font-semibold text-slate-700">
               Mês
-              <select
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal text-slate-900"
-                onChange={(event) => updateFilters(year, event.target.value)}
-                value={month}
-              >
-                <option value="">Todos os meses</option>
-                {months.map((monthName, index) => (
-                  <option key={monthName} value={index + 1}>
-                    {monthName}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1.5">
+                <select
+                  className="w-full appearance-none rounded-lg border border-slate-300 bg-white px-3 py-2.5 pr-10 font-normal text-slate-900"
+                  onChange={(event) => updateFilters(year, event.target.value)}
+                  value={month}
+                >
+                  <option value="">Todos os meses</option>
+                  {months.map((monthName, index) => (
+                    <option key={monthName} value={index + 1}>
+                      {monthName}
+                    </option>
+                  ))}
+                </select>
+                <FiChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-800"
+                  size={18}
+                />
+              </div>
             </label>
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm text-slate-600">

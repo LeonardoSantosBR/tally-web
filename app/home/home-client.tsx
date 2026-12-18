@@ -119,13 +119,13 @@ export default function HomeClient({ accessToken }: HomeClientProps) {
             </div>
           </div>
           <div className="flex items-center gap-3 text-sm font-semibold text-slate-700">
-            <span>Olá,</span>
+            <span className="hidden min-[569px]:inline">Olá,</span>
             {userQuery.data ? (
               <Link
                 className="flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-emerald-700"
                 href={`/user/${getUserIdFromToken(accessToken)}`}
               >
-                <span>{userQuery.data.name}</span>
+                <span className="hidden min-[569px]:inline">{userQuery.data.name}</span>
                 <Avatar
                   alt={userQuery.data.name}
                   src={userQuery.data.avatar_path ?? undefined}
