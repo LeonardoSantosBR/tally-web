@@ -6,7 +6,7 @@ export function ModalLayout({ children, onClose, title }: ModalLayoutProps) {
   return (
     <div
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-6"
+      className="fixed inset-0 z-50 flex h-dvh items-center justify-center overflow-y-auto bg-black/40 px-6"
       role="dialog"
     >
       <button
